@@ -52,22 +52,21 @@ export async function deleteJournalEntryWithPhotos(id: string): Promise<void> {
 
 export async function deleteTripCascade(tripId: string): Promise<void> {
   const entries = trips.listJournalEntries(tripId);
-  for (const entry of entries) {
-    for (const photoId of entry.photoIds) {
-      await photoStore.deletePhoto(photoId);
-    }
-  }
+  // Independent deletes, so they run together rather than one at a time.
+  await Promise.all(
+    entries.flatMap((entry) => entry.photoIds.map((photoId) => photoStore.deletePhoto(photoId)))
+  );
   trips.deleteJournalEntriesForTrip(tripId);
   checklist.deletePackingItemsForTrip(tripId);
   checklist.deleteDoDontItemsForTrip(tripId);
   pinsRepo.deletePinsForTrip(tripId);
 
   const tripTips = tipsRepo.listTips(tripId);
-  for (const tip of tripTips) {
-    if (tip.photoId) {
-      await photoStore.deletePhoto(tip.photoId);
-    }
-  }
+  await Promise.all(
+    tripTips
+      .filter((tip) => tip.photoId)
+      .map((tip) => photoStore.deletePhoto(tip.photoId as string))
+  );
   tipsRepo.deleteTipsForTrip(tripId);
 
   trips.deleteTrip(tripId);

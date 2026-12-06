@@ -24,8 +24,10 @@ jobs:
         with:
           node-version: '20'
 
+      # Pinned, and installed without lifecycle scripts: this job holds the
+      # Vercel token, so nothing from the package tree should execute here.
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install --global --ignore-scripts vercel@68.6.0
 
       - name: Pull Vercel environment
         run: vercel pull --yes --environment=${{ github.event_name == 'pull_request' && 'preview' || 'production' }} --token=$VERCEL_TOKEN

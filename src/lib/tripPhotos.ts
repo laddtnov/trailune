@@ -28,36 +28,42 @@ function formatEntryDate(iso: string): string {
 }
 
 export async function collectTripPhotos(tripId: string): Promise<GalleryPhoto[]> {
-  const photos: GalleryPhoto[] = [];
-
+  // Build the request list first, in display order: journal entries newest
+  // first (each entry's photoIds in their stored order), then tips. The
+  // lookups are independent, so they run together rather than one IndexedDB
+  // round trip at a time; resolving in parallel while keeping this list's
+  // order is what preserves the gallery's ordering.
   const entries = listJournalEntries(tripId).sort((a, b) => b.date.localeCompare(a.date));
-  for (const entry of entries) {
-    for (const photoId of entry.photoIds) {
+  const requests = [
+    ...entries.flatMap((entry) =>
+      entry.photoIds.map((photoId) => ({
+        photoId,
+        caption: `Journal · ${formatEntryDate(entry.date)}`
+      }))
+    ),
+    ...listTips(tripId)
+      .filter((tip) => tip.photoId)
+      .map((tip) => ({
+        photoId: tip.photoId as string,
+        caption: `Tip · ${TIP_CATEGORY_LABELS[tip.category]}`
+      }))
+  ];
+
+  const resolved = await Promise.all(
+    requests.map(async ({ photoId, caption }) => {
       const photo = await getPhoto(photoId);
-      if (!photo) continue;
-      photos.push({
+      if (!photo) return null;
+      return {
         photoId,
         thumbnailBlob: photo.thumbnailBlob,
         blob: photo.blob,
-        caption: `Journal · ${formatEntryDate(entry.date)}`
-      });
-    }
-  }
+        caption
+      };
+    })
+  );
 
-  const tips = listTips(tripId);
-  for (const tip of tips) {
-    if (!tip.photoId) continue;
-    const photo = await getPhoto(tip.photoId);
-    if (!photo) continue;
-    photos.push({
-      photoId: tip.photoId,
-      thumbnailBlob: photo.thumbnailBlob,
-      blob: photo.blob,
-      caption: `Tip · ${TIP_CATEGORY_LABELS[tip.category]}`
-    });
-  }
-
-  return photos;
+  // Photos that no longer exist are dropped, same as the previous `continue`.
+  return resolved.filter((photo): photo is GalleryPhoto => photo !== null);
 }
 
 export async function getTripHeroPhoto(tripId: string): Promise<HeroPhoto | undefined> {
