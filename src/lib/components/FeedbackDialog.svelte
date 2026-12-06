@@ -64,6 +64,7 @@
           bind:value={message}
           required
           rows="5"
+          maxlength={5000}
           placeholder="What's on your mind?"
           class="w-full resize-y rounded-[var(--radius-md)] border border-[var(--color-card-border)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-[var(--color-ink)] outline-none transition-shadow placeholder:text-[var(--color-ink-soft)]/60 focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent-soft)]"
         ></textarea>

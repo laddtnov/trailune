@@ -1,10 +1,10 @@
 import type { WishlistEntry } from '$lib/types';
+import { readArray } from './safeStorage';
 
 const WISHLIST_KEY = 'trailune:wishlist';
 
 function readAll(): WishlistEntry[] {
-  const raw = localStorage.getItem(WISHLIST_KEY);
-  return raw ? (JSON.parse(raw) as WishlistEntry[]) : [];
+  return readArray<WishlistEntry>(WISHLIST_KEY);
 }
 
 function writeAll(items: WishlistEntry[]): void {

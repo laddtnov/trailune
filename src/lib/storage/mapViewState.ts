@@ -1,9 +1,9 @@
+import { readStringSet } from './safeStorage';
+
 const LAST_SEEN_KEY = 'trailune:map-last-seen';
 
 export function getLastSeenVisitedCodes(): Set<string> {
-  const raw = localStorage.getItem(LAST_SEEN_KEY);
-  if (!raw) return new Set();
-  return new Set(JSON.parse(raw) as string[]);
+  return readStringSet(LAST_SEEN_KEY);
 }
 
 export function setLastSeenVisitedCodes(codes: Set<string>): void {
