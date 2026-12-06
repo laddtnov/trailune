@@ -3,7 +3,13 @@
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import Skeleton from './Skeleton.svelte';
-  import { padBBox, type ViewBox } from '#lib/mapZoom.js';
+  import {
+    DEFAULT_VIEW_BOX,
+    loadWorldMapSvg,
+    resetZoom,
+    zoomToPath,
+    type ViewBox
+  } from '#lib/mapZoom.js';
 
   let {
     visitedCodes,
@@ -18,13 +24,9 @@
   let svgContainer: HTMLDivElement | undefined = $state();
   let loaded = $state(false);
   let svgEl: SVGSVGElement | undefined;
-  let originalViewBox: ViewBox = [0, 0, 2000, 900];
+  let originalViewBox: ViewBox = DEFAULT_VIEW_BOX;
 
-  const viewBoxTween = tweened<ViewBox>([0, 0, 2000, 900], { duration: 500, easing: cubicOut });
-
-  function prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+  const viewBoxTween = tweened<ViewBox>(DEFAULT_VIEW_BOX, { duration: 500, easing: cubicOut });
 
   function syncClasses() {
     // Read these props unconditionally (even if we bail out below) so the
@@ -44,20 +46,12 @@
   }
 
   onMount(async () => {
-    const res = await fetch('/world-map.svg');
-    const svgText = await res.text();
     if (!svgContainer) return;
-    svgContainer.innerHTML = svgText;
-    const svg = svgContainer.querySelector('svg');
-    svg?.setAttribute('class', 'world-map-svg');
-    if (svg) {
-      svgEl = svg as unknown as SVGSVGElement;
-      const vb = svg.getAttribute('viewBox');
-      if (vb) {
-        const parts = vb.split(/\s+/).map(Number) as ViewBox;
-        originalViewBox = parts;
-        viewBoxTween.set(parts, { duration: 0 });
-      }
+    const result = await loadWorldMapSvg(svgContainer);
+    if (result) {
+      svgEl = result.svg;
+      originalViewBox = result.viewBox;
+      viewBoxTween.set(result.viewBox, { duration: 0 });
     }
     loaded = true;
     syncClasses();
@@ -66,8 +60,7 @@
       if (visitedCodes.has(code)) return;
       path.addEventListener('click', () => {
         oncountryclick?.(code);
-        const bbox = (path as unknown as SVGGraphicsElement).getBBox();
-        viewBoxTween.set(padBBox(bbox), prefersReducedMotion() ? { duration: 0 } : undefined);
+        zoomToPath(viewBoxTween, path);
       });
     });
   });
@@ -85,7 +78,7 @@
   function handleOutsideClick(event: PointerEvent) {
     const target = event.target as Element;
     if (target.closest('path[id]')) return;
-    viewBoxTween.set(originalViewBox, prefersReducedMotion() ? { duration: 0 } : undefined);
+    resetZoom(viewBoxTween, originalViewBox);
   }
 </script>
 

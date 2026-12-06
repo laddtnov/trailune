@@ -6,7 +6,7 @@
   import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
   import { computeTripStats } from '#lib/tripStats.js';
   import { getLevelProgress, LEVELS, type Level } from '#lib/levels.js';
-  import { getLastSeenLevelId, setLastSeenLevelId } from '#lib/storage/levelViewState.js';
+  import { getLastSeenLevelId, setLastSeenLevelId } from '#lib/storage/viewState.js';
   import type { Trip, TransportMode, PackingTemplateId } from '#lib/types.js';
   import { PACKING_TEMPLATES } from '#lib/packingTemplates.js';
   import TripCard from '#lib/components/TripCard.svelte';

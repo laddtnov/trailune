@@ -7,7 +7,7 @@
   import { listTrips } from '#lib/storage/storage.js';
   import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
   import { getCountryStats, type CountryStats } from '#lib/countryStats.js';
-  import { getLastSeenVisitedCodes, setLastSeenVisitedCodes } from '#lib/storage/mapViewState.js';
+  import { getLastSeenVisitedCodes, setLastSeenVisitedCodes } from '#lib/storage/viewState.js';
   import { computeGlobalRouteCodes } from '#lib/flightRoute.js';
   import { computeVisitCounts } from '#lib/visitIntensity.js';
   import type { Trip } from '#lib/types.js';

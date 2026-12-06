@@ -3,7 +3,14 @@
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import Skeleton from './Skeleton.svelte';
-  import { padBBox, type ViewBox } from '#lib/mapZoom.js';
+  import {
+    DEFAULT_VIEW_BOX,
+    loadWorldMapSvg,
+    prefersReducedMotion,
+    resetZoom,
+    zoomToPath,
+    type ViewBox
+  } from '#lib/mapZoom.js';
   import { computeArcPath } from '#lib/flightRoute.js';
   import { SCRATCH_CLIP_KEYFRAMES } from '#lib/scratchReveal.js';
   import { getIntensityTier } from '#lib/visitIntensity.js';
@@ -28,13 +35,9 @@
   let lastPointerType = 'mouse';
   let loaded = $state(false);
   let svgEl: SVGSVGElement | undefined;
-  let originalViewBox: ViewBox = [0, 0, 2000, 900];
+  let originalViewBox: ViewBox = DEFAULT_VIEW_BOX;
 
-  const viewBoxTween = tweened<ViewBox>([0, 0, 2000, 900], { duration: 500, easing: cubicOut });
-
-  function prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+  const viewBoxTween = tweened<ViewBox>(DEFAULT_VIEW_BOX, { duration: 500, easing: cubicOut });
 
   let revealIndex = 0;
 
@@ -114,30 +117,22 @@
   }
 
   onMount(async () => {
-    const res = await fetch('/world-map.svg');
-    const svgText = await res.text();
     if (!svgContainer) return;
-    svgContainer.innerHTML = svgText;
-    const svg = svgContainer.querySelector('svg');
-    svg?.setAttribute('class', 'world-map-svg');
-    if (svg) {
-      injectScratchPattern(svg as unknown as SVGSVGElement);
-      svgEl = svg as unknown as SVGSVGElement;
-      const vb = svg.getAttribute('viewBox');
-      if (vb) {
-        const parts = vb.split(/\s+/).map(Number) as ViewBox;
-        originalViewBox = parts;
-        viewBoxTween.set(parts, { duration: 0 });
-      }
+    const result = await loadWorldMapSvg(svgContainer);
+    if (result) {
+      injectScratchPattern(result.svg);
+      svgEl = result.svg;
+      originalViewBox = result.viewBox;
+      viewBoxTween.set(result.viewBox, { duration: 0 });
     }
     loaded = true;
     revealIndex = 0;
-    if (svg) {
+    if (result) {
       // Wait for Svelte to flush the `hidden` class removal before measuring
       // path geometry — getBBox() reads zero-size boxes while the container
       // (and thus the SVG) is still display:none.
       await tick();
-      buildFlightRoute(svg as unknown as SVGSVGElement);
+      buildFlightRoute(result.svg);
     }
     svgContainer.querySelectorAll('path[id]').forEach((path) => {
       const code = path.id;
@@ -151,8 +146,7 @@
       path.addEventListener('click', () => {
         if (lastPointerType === 'touch' || lastPointerType === 'pen') return;
         oncountryclick?.(code);
-        const bbox = (path as unknown as SVGGraphicsElement).getBBox();
-        viewBoxTween.set(padBBox(bbox), prefersReducedMotion() ? { duration: 0 } : undefined);
+        zoomToPath(viewBoxTween, path);
       });
       path.addEventListener('pointerenter', (e) => {
         const pe = e as PointerEvent;
@@ -246,7 +240,7 @@
   function handleOutsideClick(event: PointerEvent) {
     const target = event.target as Element;
     if (target.closest('path[id]') || target.closest('.country-popover')) return;
-    viewBoxTween.set(originalViewBox, prefersReducedMotion() ? { duration: 0 } : undefined);
+    resetZoom(viewBoxTween, originalViewBox);
   }
 </script>
 
