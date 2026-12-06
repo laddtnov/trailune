@@ -1,5 +1,17 @@
 # Globe Mode (MVP) — Design Spec
 
+> **⚠️ REMOVED — this feature no longer exists.**
+> Globe mode shipped on 2026-07-30 and was removed on 2026-12-06 in laddtnov/trailune#103.
+> It rendered the same visited-country set as `/map` with fewer features, at the cost of two
+> runtime dependencies (`three`, `three-globe`), ~1.8MB of JavaScript, a 477KB bundled GeoJSON
+> dataset, and the precache size-cap config in `vite.config.ts` that existed solely to keep its
+> chunks out of the service worker.
+>
+> This document is kept as the historical record of what was built and why. **Do not implement
+> it.** Nothing it describes is in the codebase: `/globe`, `Globe.svelte`, `globeCountries.ts`
+> and `static/world-countries.geojson` are all gone. See `docs/ROADMAP.md` §7 for the removal
+> note.
+
 Date: 2026-07-30
 
 ## Overview
