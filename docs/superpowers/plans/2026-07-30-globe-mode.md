@@ -1,5 +1,17 @@
 # Globe Mode (MVP) Implementation Plan
 
+> **⚠️ REMOVED — this plan is complete and its feature has since been deleted.**
+> Globe mode shipped on 2026-07-30 and was removed on 2026-12-06 in laddtnov/trailune#103.
+> It rendered the same visited-country set as `/map` with fewer features, at the cost of two
+> runtime dependencies (`three`, `three-globe`), ~1.8MB of JavaScript, a 477KB bundled GeoJSON
+> dataset, and the precache size-cap config in `vite.config.ts` that existed solely to keep its
+> chunks out of the service worker.
+>
+> **Do not execute this plan.** It is kept only as the historical record of what was built.
+> Every file it creates has been deleted and every dependency it installs has been uninstalled.
+> The sub-skill directive below applies to live plans, not to this one. See the design spec at
+> `docs/superpowers/specs/2026-07-30-globe-mode-design.md` and `docs/ROADMAP.md` §7.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A new `/globe` page renders an interactive 3D globe (via `three`/`three-globe`) showing visited countries highlighted and unvisited countries neutral, with drag-to-rotate and scroll/pinch-to-zoom.
