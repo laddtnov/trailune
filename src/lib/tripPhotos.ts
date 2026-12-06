@@ -1,6 +1,6 @@
-import { listJournalEntries, listTips } from '$lib/storage/storage';
-import { getPhoto } from '$lib/storage/photos';
-import type { TipCategory } from '$lib/types';
+import { listJournalEntries, listTips } from '#lib/storage/storage.js';
+import { getPhoto } from '#lib/storage/photos.js';
+import type { TipCategory } from '#lib/types.js';
 
 export interface GalleryPhoto {
   photoId: string;

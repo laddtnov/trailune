@@ -1,4 +1,4 @@
-import type { WishlistEntry } from '$lib/types';
+import type { WishlistEntry } from '#lib/types.js';
 import { readArray } from './safeStorage';
 
 const WISHLIST_KEY = 'trailune:wishlist';

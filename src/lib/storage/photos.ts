@@ -1,5 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
-import type { Photo } from '$lib/types';
+import type { Photo } from '#lib/types.js';
 
 let dbPromise: Promise<IDBPDatabase> | undefined;
 

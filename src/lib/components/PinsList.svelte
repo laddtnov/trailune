@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listPins, savePin, deletePin, reorderPins } from '$lib/storage/storage';
-  import { generateId } from '$lib/utils/id';
-  import type { PinEntry } from '$lib/types';
+  import { listPins, savePin, deletePin, reorderPins } from '#lib/storage/storage.js';
+  import { generateId } from '#lib/utils/id.js';
+  import type { PinEntry } from '#lib/types.js';
 
   let { tripId }: { tripId: string } = $props();
 

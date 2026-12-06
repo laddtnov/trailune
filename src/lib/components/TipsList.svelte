@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listTips, addTipEntry, deleteTipEntryWithPhoto } from '$lib/storage/storage';
-  import { getPhoto } from '$lib/storage/photos';
-  import type { TipEntry, TipCategory } from '$lib/types';
+  import { listTips, addTipEntry, deleteTipEntryWithPhoto } from '#lib/storage/storage.js';
+  import { getPhoto } from '#lib/storage/photos.js';
+  import type { TipEntry, TipCategory } from '#lib/types.js';
 
   let { tripId }: { tripId: string } = $props();
 

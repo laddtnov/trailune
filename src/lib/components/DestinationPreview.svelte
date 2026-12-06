@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { computeDestinationPreview } from '$lib/destinationPreview';
-  import type { Trip } from '$lib/types';
-  import type { CountryInfo } from '$lib/countries';
+  import { computeDestinationPreview } from '#lib/destinationPreview.js';
+  import type { Trip } from '#lib/types.js';
+  import type { CountryInfo } from '#lib/countries.js';
 
   let { trip, countries }: { trip: Trip; countries: CountryInfo[] } = $props();
 

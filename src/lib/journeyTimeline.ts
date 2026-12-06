@@ -1,4 +1,4 @@
-import type { Trip } from '$lib/types';
+import type { Trip } from '#lib/types.js';
 
 export type Season = 'Winter' | 'Spring' | 'Summer' | 'Fall';
 

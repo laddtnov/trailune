@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import type { Trip } from '$lib/types';
-  import Globe from '$lib/components/Globe.svelte';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import type { Trip } from '#lib/types.js';
+  import Globe from '#lib/components/Globe.svelte';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   let trips: Trip[] = $state([]);
   let loading = $state(true);

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listPackingItems, listTemplateItems, savePackingItem, deletePackingItem } from '$lib/storage/checklist';
-  import { generateId } from '$lib/utils/id';
-  import type { PackingItem, PackingCategory, PackingTemplateId } from '$lib/types';
+  import { listPackingItems, listTemplateItems, savePackingItem, deletePackingItem } from '#lib/storage/checklist.js';
+  import { generateId } from '#lib/utils/id.js';
+  import type { PackingItem, PackingCategory, PackingTemplateId } from '#lib/types.js';
 
   let {
     context

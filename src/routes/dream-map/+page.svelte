@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import DreamMap from '$lib/components/DreamMap.svelte';
-  import StarRating from '$lib/components/StarRating.svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import { loadWorldCountries, type CountryInfo } from '$lib/countries';
-  import { listWishlist, saveWishlistEntry, deleteWishlistEntry } from '$lib/storage/wishlist';
-  import { generateId } from '$lib/utils/id';
-  import type { Trip, WishlistEntry } from '$lib/types';
+  import DreamMap from '#lib/components/DreamMap.svelte';
+  import StarRating from '#lib/components/StarRating.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
+  import { listWishlist, saveWishlistEntry, deleteWishlistEntry } from '#lib/storage/wishlist.js';
+  import { generateId } from '#lib/utils/id.js';
+  import type { Trip, WishlistEntry } from '#lib/types.js';
 
   let trips: Trip[] = $state([]);
   let countries: CountryInfo[] = $state([]);

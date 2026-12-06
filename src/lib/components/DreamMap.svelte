@@ -3,7 +3,7 @@
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import Skeleton from './Skeleton.svelte';
-  import { padBBox, type ViewBox } from '$lib/mapZoom';
+  import { padBBox, type ViewBox } from '#lib/mapZoom.js';
 
   let {
     visitedCodes,

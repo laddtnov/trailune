@@ -1,6 +1,6 @@
-import type { Trip } from '$lib/types';
-import { listJournalEntries, listTips } from '$lib/storage/storage';
-import { getContinent, getContinentCountryCounts, type Continent } from '$lib/continents';
+import type { Trip } from '#lib/types.js';
+import { listJournalEntries, listTips } from '#lib/storage/storage.js';
+import { getContinent, getContinentCountryCounts, type Continent } from '#lib/continents.js';
 
 export interface Achievement {
   id: 'explorer' | 'globetrotter' | 'continental-traveller' | 'photographer';

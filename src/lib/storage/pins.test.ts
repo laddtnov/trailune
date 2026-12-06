@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { listPins, savePin, deletePin, deletePinsForTrip, reorderPins } from './pins';
-import type { PinEntry } from '$lib/types';
+import type { PinEntry } from '#lib/types.js';
 
 beforeEach(() => {
   localStorage.clear();

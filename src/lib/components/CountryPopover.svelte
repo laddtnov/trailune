@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { CountryStats } from '$lib/countryStats';
+  import type { CountryStats } from '#lib/countryStats.js';
 
   let {
     countryName,

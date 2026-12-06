@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeArcPath, computeGlobalRouteCodes } from './flightRoute';
-import type { Trip } from '$lib/types';
+import type { Trip } from '#lib/types.js';
 
 function parseQuadratic(d: string) {
   const match = d.match(

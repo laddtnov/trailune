@@ -1,4 +1,4 @@
-import type { Trip } from '$lib/types';
+import type { Trip } from '#lib/types.js';
 
 export function computeArcPath(
   from: { x: number; y: number },

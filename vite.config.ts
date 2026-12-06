@@ -35,13 +35,6 @@ export default defineConfig({
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
 
-				// SvelteKit 3 removed the built-in `$lib` alias in favour of `#lib`. Keeping
-				// `$lib` is a documented, supported option and avoids rewriting the import
-				// in every file under src/ for no functional gain.
-				alias: {
-					$lib: 'src/lib'
-				},
-
 				paths: {
 					// Force root-absolute asset paths everywhere. Without this, SvelteKit's
 					// default relative paths break the SPA-fallback shell (200.html) when it's

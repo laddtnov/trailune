@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { collectTripPhotos, type GalleryPhoto } from '$lib/tripPhotos';
+  import { collectTripPhotos, type GalleryPhoto } from '#lib/tripPhotos.js';
 
   let { tripId }: { tripId: string } = $props();
 

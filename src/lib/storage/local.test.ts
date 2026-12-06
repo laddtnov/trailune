@@ -10,7 +10,7 @@ import {
   deleteJournalEntry,
   deleteJournalEntriesForTrip
 } from './local';
-import type { Trip, JournalEntry } from '$lib/types';
+import type { Trip, JournalEntry } from '#lib/types.js';
 
 const trip: Trip = {
   id: 't1',

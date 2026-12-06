@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { listWishlist, saveWishlistEntry, deleteWishlistEntry } from './wishlist';
-import type { WishlistEntry } from '$lib/types';
+import type { WishlistEntry } from '#lib/types.js';
 
 describe('wishlist storage', () => {
   beforeEach(() => {

@@ -2,14 +2,14 @@
   import { onMount } from 'svelte';
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { listTrips } from '$lib/storage/storage';
-  import { loadWorldCountries, type CountryInfo } from '$lib/countries';
-  import { computeTripStats, type TripStats } from '$lib/tripStats';
-  import { getAchievements, type Achievement } from '$lib/achievements';
-  import { getLevelProgress } from '$lib/levels';
-  import { getLastSeenUnlockedIds, setLastSeenUnlockedIds } from '$lib/storage/achievementViewState';
-  import type { Trip } from '$lib/types';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
+  import { computeTripStats, type TripStats } from '#lib/tripStats.js';
+  import { getAchievements, type Achievement } from '#lib/achievements.js';
+  import { getLevelProgress } from '#lib/levels.js';
+  import { getLastSeenUnlockedIds, setLastSeenUnlockedIds } from '#lib/storage/achievementViewState.js';
+  import type { Trip } from '#lib/types.js';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   let trips: Trip[] = $state([]);
   let countries: CountryInfo[] = $state([]);

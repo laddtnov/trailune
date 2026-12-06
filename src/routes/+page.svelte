@@ -2,15 +2,15 @@
   import { onMount } from 'svelte';
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { listTrips, createTrip } from '$lib/storage/storage';
-  import { loadWorldCountries, type CountryInfo } from '$lib/countries';
-  import { computeTripStats } from '$lib/tripStats';
-  import { getLevelProgress, LEVELS, type Level } from '$lib/levels';
-  import { getLastSeenLevelId, setLastSeenLevelId } from '$lib/storage/levelViewState';
-  import type { Trip, TransportMode, PackingTemplateId } from '$lib/types';
-  import { PACKING_TEMPLATES } from '$lib/packingTemplates';
-  import TripCard from '$lib/components/TripCard.svelte';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips, createTrip } from '#lib/storage/storage.js';
+  import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
+  import { computeTripStats } from '#lib/tripStats.js';
+  import { getLevelProgress, LEVELS, type Level } from '#lib/levels.js';
+  import { getLastSeenLevelId, setLastSeenLevelId } from '#lib/storage/levelViewState.js';
+  import type { Trip, TransportMode, PackingTemplateId } from '#lib/types.js';
+  import { PACKING_TEMPLATES } from '#lib/packingTemplates.js';
+  import TripCard from '#lib/components/TripCard.svelte';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   let trips: Trip[] = $state([]);
   let countries: CountryInfo[] = $state([]);

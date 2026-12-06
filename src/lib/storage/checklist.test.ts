@@ -10,7 +10,7 @@ import {
   deleteDoDontItem,
   deleteDoDontItemsForTrip
 } from './checklist';
-import type { PackingItem, DoDontItem } from '$lib/types';
+import type { PackingItem, DoDontItem } from '#lib/types.js';
 
 beforeEach(() => {
   localStorage.clear();

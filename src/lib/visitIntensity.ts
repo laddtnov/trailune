@@ -1,4 +1,4 @@
-import type { Trip } from '$lib/types';
+import type { Trip } from '#lib/types.js';
 
 export function computeVisitCounts(trips: Trip[]): Map<string, number> {
   const counts = new Map<string, number>();

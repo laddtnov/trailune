@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { listTips, getTip, saveTip, deleteTip, deleteTipsForTrip } from './tips';
-import type { TipEntry } from '$lib/types';
+import type { TipEntry } from '#lib/types.js';
 
 const tip: TipEntry = {
   id: 'tip1',
