@@ -10,6 +10,13 @@ on:
 jobs:
   security:
     runs-on: ubuntu-latest
+    # GitHub withholds secrets from Dependabot pull requests, so CLAUDE_API_KEY
+    # is empty there and the review action fails every time. Skipping keeps the
+    # check meaningful instead of permanently red on dependency bumps, which
+    # change a lockfile rather than code. Dependabot's own alerts cover those.
+    # Not solved with pull_request_target: that would hand base-repo secrets to
+    # a job checking out PR head code.
+    if: github.actor != 'dependabot[bot]'
     environment: production
     steps:
       - uses: actions/checkout@v4
