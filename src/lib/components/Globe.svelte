@@ -2,7 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import type * as THREENS from 'three';
   import type { TrackballControls as TrackballControlsType } from 'three/examples/jsm/controls/TrackballControls.js';
-  import { loadGlobeCountries, getFeatureCode } from '$lib/globeCountries';
+  import { loadGlobeCountries, getFeatureCode } from '#lib/globeCountries.js';
 
   let { visitedCodes }: { visitedCodes: Set<string> } = $props();
 

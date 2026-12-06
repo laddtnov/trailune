@@ -13,7 +13,7 @@ import { savePackingItem, listPackingItems, listTemplateItems, saveDoDontItem, l
 import { listJournalEntries } from './local';
 import { listTips } from './tips';
 import { getPhoto } from './photos';
-import { generateId } from '$lib/utils/id';
+import { generateId } from '#lib/utils/id.js';
 
 beforeEach(() => {
   localStorage.clear();

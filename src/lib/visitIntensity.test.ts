@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeVisitCounts, getIntensityTier } from './visitIntensity';
-import type { Trip } from '$lib/types';
+import type { Trip } from '#lib/types.js';
 
 function makeTrip(overrides: Partial<Trip>): Trip {
   return {

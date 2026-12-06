@@ -1,7 +1,7 @@
 <script lang="ts">
-  import PackingChecklist from '$lib/components/PackingChecklist.svelte';
-  import { PACKING_TEMPLATES, seedTemplateIfEmpty } from '$lib/packingTemplates';
-  import type { PackingTemplateId } from '$lib/types';
+  import PackingChecklist from '#lib/components/PackingChecklist.svelte';
+  import { PACKING_TEMPLATES, seedTemplateIfEmpty } from '#lib/packingTemplates.js';
+  import type { PackingTemplateId } from '#lib/types.js';
 
   let selectedTemplate: PackingTemplateId = $state('general');
 

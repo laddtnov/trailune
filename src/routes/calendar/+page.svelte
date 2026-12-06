@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import { getAvailableYears } from '$lib/yearInReview';
-  import type { Trip } from '$lib/types';
-  import CalendarHeatmap from '$lib/components/CalendarHeatmap.svelte';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { getAvailableYears } from '#lib/yearInReview.js';
+  import type { Trip } from '#lib/types.js';
+  import CalendarHeatmap from '#lib/components/CalendarHeatmap.svelte';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   let trips: Trip[] = $state([]);
   let year: number | null = $state(null);

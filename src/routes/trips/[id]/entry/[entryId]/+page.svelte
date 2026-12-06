@@ -2,10 +2,10 @@
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { getJournalEntry, saveJournalEntry, deleteJournalEntryWithPhotos } from '$lib/storage/storage';
-  import { getPhoto } from '$lib/storage/photos';
-  import type { JournalEntry } from '$lib/types';
-  import StarRating from '$lib/components/StarRating.svelte';
+  import { getJournalEntry, saveJournalEntry, deleteJournalEntryWithPhotos } from '#lib/storage/storage.js';
+  import { getPhoto } from '#lib/storage/photos.js';
+  import type { JournalEntry } from '#lib/types.js';
+  import StarRating from '#lib/components/StarRating.svelte';
 
   let tripId = $derived(page.params.id);
   let entryId = $derived(page.params.entryId);

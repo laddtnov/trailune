@@ -3,10 +3,10 @@
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import Skeleton from './Skeleton.svelte';
-  import { padBBox, type ViewBox } from '$lib/mapZoom';
-  import { computeArcPath } from '$lib/flightRoute';
-  import { SCRATCH_CLIP_KEYFRAMES } from '$lib/scratchReveal';
-  import { getIntensityTier } from '$lib/visitIntensity';
+  import { padBBox, type ViewBox } from '#lib/mapZoom.js';
+  import { computeArcPath } from '#lib/flightRoute.js';
+  import { SCRATCH_CLIP_KEYFRAMES } from '#lib/scratchReveal.js';
+  import { getIntensityTier } from '#lib/visitIntensity.js';
 
   let {
     visitedCodes,

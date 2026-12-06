@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { computeTripStats } from './tripStats';
-import type { Trip } from '$lib/types';
-import type { CountryInfo } from '$lib/countries';
+import type { Trip } from '#lib/types.js';
+import type { CountryInfo } from '#lib/countries.js';
 
 const countries: CountryInfo[] = Array.from({ length: 211 }, (_, i) => ({
   code: `C${i}`,

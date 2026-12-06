@@ -1,4 +1,4 @@
-import type { PackingItem, DoDontItem, PackingTemplateId } from '$lib/types';
+import type { PackingItem, DoDontItem, PackingTemplateId } from '#lib/types.js';
 import { readArray } from './safeStorage';
 
 const PACKING_KEY = 'trailune:packingItems';

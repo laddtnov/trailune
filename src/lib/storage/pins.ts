@@ -1,4 +1,4 @@
-import type { PinEntry } from '$lib/types';
+import type { PinEntry } from '#lib/types.js';
 import { readArray } from './safeStorage';
 
 const PINS_KEY = 'trailune:pins';

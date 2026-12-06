@@ -1,6 +1,6 @@
-import { generateId } from '$lib/utils/id';
-import { createThumbnail } from '$lib/utils/image';
-import type { Trip, JournalEntry, TransportMode, TipEntry, TipCategory, PackingTemplateId } from '$lib/types';
+import { generateId } from '#lib/utils/id.js';
+import { createThumbnail } from '#lib/utils/image.js';
+import type { Trip, JournalEntry, TransportMode, TipEntry, TipCategory, PackingTemplateId } from '#lib/types.js';
 import * as trips from './local';
 import * as checklist from './checklist';
 import * as photoStore from './photos';

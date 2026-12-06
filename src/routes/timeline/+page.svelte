@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import { loadWorldCountries, type CountryInfo } from '$lib/countries';
-  import { groupTripsByYear, getSeasonLabel, countryCodeToFlag, uniqueCountriesInYear } from '$lib/journeyTimeline';
-  import { daysInTrip } from '$lib/countryStats';
-  import type { Trip } from '$lib/types';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
+  import { groupTripsByYear, getSeasonLabel, countryCodeToFlag, uniqueCountriesInYear } from '#lib/journeyTimeline.js';
+  import { daysInTrip } from '#lib/countryStats.js';
+  import type { Trip } from '#lib/types.js';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   let trips: Trip[] = $state([]);
   let countries: CountryInfo[] = $state([]);

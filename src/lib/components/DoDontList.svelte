@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listDoDontItems, saveDoDontItem, deleteDoDontItem } from '$lib/storage/checklist';
-  import { generateId } from '$lib/utils/id';
-  import type { DoDontItem } from '$lib/types';
+  import { listDoDontItems, saveDoDontItem, deleteDoDontItem } from '#lib/storage/checklist.js';
+  import { generateId } from '#lib/utils/id.js';
+  import type { DoDontItem } from '#lib/types.js';
 
   let { tripId }: { tripId: string } = $props();
 

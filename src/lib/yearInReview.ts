@@ -1,5 +1,5 @@
-import type { Trip } from '$lib/types';
-import { daysInTrip } from '$lib/countryStats';
+import type { Trip } from '#lib/types.js';
+import { daysInTrip } from '#lib/countryStats.js';
 
 export interface YearInReview {
   year: number;

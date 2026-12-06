@@ -1,4 +1,4 @@
-import type { TipEntry } from '$lib/types';
+import type { TipEntry } from '#lib/types.js';
 import { readArray } from './safeStorage';
 
 const TIPS_KEY = 'trailune:tips';

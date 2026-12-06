@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import { getAvailableYears, computeYearInReview, type YearInReview } from '$lib/yearInReview';
-  import type { Trip } from '$lib/types';
-  import Skeleton from '$lib/components/Skeleton.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { getAvailableYears, computeYearInReview, type YearInReview } from '#lib/yearInReview.js';
+  import type { Trip } from '#lib/types.js';
+  import Skeleton from '#lib/components/Skeleton.svelte';
 
   const MONTH_NAMES = [
     'January',

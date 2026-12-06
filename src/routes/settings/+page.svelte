@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { THEMES, getStoredTheme, applyTheme } from '$lib/theme';
+  import { THEMES, getStoredTheme, applyTheme } from '#lib/theme.js';
 
   const PREVIEW_COLORS: Record<string, { canvas: string; card: string; accent: string; band: string; accentInk: string }> = {
     'travel-journal': {

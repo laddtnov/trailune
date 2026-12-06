@@ -2,15 +2,15 @@
   import { onMount } from 'svelte';
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import WorldMap from '$lib/components/WorldMap.svelte';
-  import CountryPopover from '$lib/components/CountryPopover.svelte';
-  import { listTrips } from '$lib/storage/storage';
-  import { loadWorldCountries, type CountryInfo } from '$lib/countries';
-  import { getCountryStats, type CountryStats } from '$lib/countryStats';
-  import { getLastSeenVisitedCodes, setLastSeenVisitedCodes } from '$lib/storage/mapViewState';
-  import { computeGlobalRouteCodes } from '$lib/flightRoute';
-  import { computeVisitCounts } from '$lib/visitIntensity';
-  import type { Trip } from '$lib/types';
+  import WorldMap from '#lib/components/WorldMap.svelte';
+  import CountryPopover from '#lib/components/CountryPopover.svelte';
+  import { listTrips } from '#lib/storage/storage.js';
+  import { loadWorldCountries, type CountryInfo } from '#lib/countries.js';
+  import { getCountryStats, type CountryStats } from '#lib/countryStats.js';
+  import { getLastSeenVisitedCodes, setLastSeenVisitedCodes } from '#lib/storage/mapViewState.js';
+  import { computeGlobalRouteCodes } from '#lib/flightRoute.js';
+  import { computeVisitCounts } from '#lib/visitIntensity.js';
+  import type { Trip } from '#lib/types.js';
 
   let trips: Trip[] = $state([]);
   let countries: CountryInfo[] = $state([]);

@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { getAchievements } from './achievements';
-import { saveTrip } from '$lib/storage/storage';
-import { saveJournalEntry } from '$lib/storage/local';
-import { saveTip } from '$lib/storage/tips';
-import type { Trip, JournalEntry, TipEntry } from '$lib/types';
+import { saveTrip } from '#lib/storage/storage.js';
+import { saveJournalEntry } from '#lib/storage/local.js';
+import { saveTip } from '#lib/storage/tips.js';
+import type { Trip, JournalEntry, TipEntry } from '#lib/types.js';
 
 function makeTrip(overrides: Partial<Trip>): Trip {
   return {

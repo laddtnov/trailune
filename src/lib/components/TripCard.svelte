@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
-  import type { Trip, TransportMode } from '$lib/types';
-  import { getTripHeroPhoto } from '$lib/tripPhotos';
+  import type { Trip, TransportMode } from '#lib/types.js';
+  import { getTripHeroPhoto } from '#lib/tripPhotos.js';
 
   let { trip, stamping = false }: { trip: Trip; stamping?: boolean } = $props();
 

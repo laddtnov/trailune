@@ -5,8 +5,8 @@
   import { fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { onMount } from 'svelte';
-  import AmbientBackground from '$lib/components/AmbientBackground.svelte';
-  import FeedbackDialog from '$lib/components/FeedbackDialog.svelte';
+  import AmbientBackground from '#lib/components/AmbientBackground.svelte';
+  import FeedbackDialog from '#lib/components/FeedbackDialog.svelte';
 
   let { children } = $props();
 
@@ -165,7 +165,7 @@
 
 <FeedbackDialog bind:this={feedbackDialog} />
 
-{#await import('$lib/PwaRegister.svelte') then { default: PwaRegister }}
+{#await import('#lib/PwaRegister.svelte') then { default: PwaRegister }}
   <PwaRegister />
 {/await}
 

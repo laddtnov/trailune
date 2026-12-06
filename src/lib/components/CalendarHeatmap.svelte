@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { buildYearWeeks, computeYearHeatmap, assignTripColors } from '$lib/travelCalendar';
-  import type { Trip } from '$lib/types';
+  import { buildYearWeeks, computeYearHeatmap, assignTripColors } from '#lib/travelCalendar.js';
+  import type { Trip } from '#lib/types.js';
 
   let { trips, year }: { trips: Trip[]; year: number } = $props();
 

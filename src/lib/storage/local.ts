@@ -1,4 +1,4 @@
-import type { Trip, JournalEntry } from '$lib/types';
+import type { Trip, JournalEntry } from '#lib/types.js';
 import { readArray } from './safeStorage';
 
 const TRIPS_KEY = 'trailune:trips';

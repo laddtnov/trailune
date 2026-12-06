@@ -1,7 +1,7 @@
-import type { Trip } from '$lib/types';
-import type { CountryInfo } from '$lib/countries';
-import { daysInTrip } from '$lib/countryStats';
-import { getContinent } from '$lib/continents';
+import type { Trip } from '#lib/types.js';
+import type { CountryInfo } from '#lib/countries.js';
+import { daysInTrip } from '#lib/countryStats.js';
+import { getContinent } from '#lib/continents.js';
 
 export interface TripStats {
   totalCountries: number;
