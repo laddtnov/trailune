@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       # Pinned, and installed without lifecycle scripts: this job holds the
       # Vercel token, so nothing from the package tree should execute here.

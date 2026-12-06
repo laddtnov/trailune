@@ -17,10 +17,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
-      # npm 10 (bundled with Node 20) crashes resolving this dependency graph
+      # The npm 10 that Node bundles crashes resolving this dependency graph
       # and rejects the npm 11-written lock. Match the lock's npm.
       - name: Pin npm
         run: npm install --global --ignore-scripts npm@11.6.2
