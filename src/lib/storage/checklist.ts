@@ -1,11 +1,11 @@
 import type { PackingItem, DoDontItem, PackingTemplateId } from '$lib/types';
+import { readArray } from './safeStorage';
 
 const PACKING_KEY = 'trailune:packingItems';
 const DODONT_KEY = 'trailune:doDontItems';
 
 function readAll<T>(key: string): T[] {
-  const raw = localStorage.getItem(key);
-  return raw ? (JSON.parse(raw) as T[]) : [];
+  return readArray<T>(key);
 }
 
 function writeAll<T>(key: string, items: T[]): void {

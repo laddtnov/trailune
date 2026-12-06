@@ -1,10 +1,10 @@
 import type { TipEntry } from '$lib/types';
+import { readArray } from './safeStorage';
 
 const TIPS_KEY = 'trailune:tips';
 
 function readAll(): TipEntry[] {
-  const raw = localStorage.getItem(TIPS_KEY);
-  return raw ? (JSON.parse(raw) as TipEntry[]) : [];
+  return readArray<TipEntry>(TIPS_KEY);
 }
 
 function writeAll(tips: TipEntry[]): void {

@@ -1,10 +1,10 @@
 import type { PinEntry } from '$lib/types';
+import { readArray } from './safeStorage';
 
 const PINS_KEY = 'trailune:pins';
 
 function readAll(): PinEntry[] {
-  const raw = localStorage.getItem(PINS_KEY);
-  return raw ? (JSON.parse(raw) as PinEntry[]) : [];
+  return readArray<PinEntry>(PINS_KEY);
 }
 
 function writeAll(items: PinEntry[]): void {

@@ -1,11 +1,11 @@
 import type { Trip, JournalEntry } from '$lib/types';
+import { readArray } from './safeStorage';
 
 const TRIPS_KEY = 'trailune:trips';
 const ENTRIES_KEY = 'trailune:journalEntries';
 
 function readAll<T>(key: string): T[] {
-  const raw = localStorage.getItem(key);
-  return raw ? (JSON.parse(raw) as T[]) : [];
+  return readArray<T>(key);
 }
 
 function writeAll<T>(key: string, items: T[]): void {
