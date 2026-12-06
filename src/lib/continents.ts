@@ -7,16 +7,6 @@ export type Continent =
   | 'Oceania'
   | 'South America';
 
-export const CONTINENTS: readonly Continent[] = [
-  'Africa',
-  'Antarctica',
-  'Asia',
-  'Europe',
-  'North America',
-  'Oceania',
-  'South America'
-];
-
 const COUNTRY_CONTINENT: Record<string, Continent> = {
   AD: 'Europe',
   AE: 'Asia',
