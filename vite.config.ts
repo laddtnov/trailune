@@ -7,24 +7,6 @@ import { defineConfig } from 'vitest/config';
 import { withPwa } from '@vite-pwa/sveltekit';
 
 export default defineConfig({
-	build: {
-		rollupOptions: {
-			output: {
-				// Give the three/three-globe dependency graph (lazily imported only by
-				// Globe.svelte, ~2.1MB raw) its own chunk, separate from the rest of
-				// the app, so it doesn't drag unrelated routes' code along with it.
-				manualChunks(id) {
-					if (
-						id.includes('node_modules/three-globe') ||
-						id.includes('node_modules/three-conic-polygon-geometry') ||
-						/node_modules\/three\//.test(id)
-					) {
-						return 'vendor-globe';
-					}
-				}
-			}
-		}
-	},
 	plugins: [
 		tailwindcss(),
 		...withPwa(
@@ -53,51 +35,22 @@ export default defineConfig({
 					adapterFallback: '200.html',
 					spa: true
 				},
-				// @vite-pwa/sveltekit 2.x moved these two out of the workbox/generateSW block
-				// to the top level. The size cap excludes the globe's three/three-globe code
-				// from the precache (see the note in generateSW below); excluding anything
-				// would otherwise hard-fail the build, which throwMaximumFileSizeToCacheInBytes
-				// turns back into a warning.
-				maximumFileSizeToCacheInBytes: 600_000,
-				throwMaximumFileSizeToCacheInBytes: false,
 				// `workbox` is deprecated in 2.x; these options live under `generateSW` now.
 				generateSW: {
-					navigateFallback: '200.html',
-					// Precache the bundled country GeoJSON so /globe works offline, same as
-					// /map already does with its own data. Passing an array here only ADDS to
-					// @vite-pwa/sveltekit's own default globPatterns
-					// (['client/**/*.{js,css,ico,png,svg,webp,webmanifest}',
-					// 'prerendered/**/*.{html,json}'], via its internal buildGlobPatterns()
-					// helper) rather than replacing them, so the prerendered/client patterns
-					// needed for correct route precaching stay intact.
-					// NOTE: must NOT start with the literal prefix "client/" - the plugin's
-					// buildGlobPatterns() helper only appends its required
-					// 'client/**/*.{js,css,ico,png,svg,webp,webmanifest}' default when none of
-					// our patterns already starts with "client/"; a pattern of
-					// 'client/**/*.geojson' would silently suppress that default and drop
-					// almost everything else from the manifest (caught this empirically: it
-					// took precache down to 13 entries).
-					globPatterns: ['**/*.geojson'],
-					// SvelteKit's client build always names chunks by content hash only
-					// (rollupOptions.output.chunkFileNames is hardcoded to `[hash].js` inside
-					// @sveltejs/kit/src/exports/vite/index.js) - the manualChunks name above
-					// groups the three/three-globe graph into one chunk but that name never
-					// surfaces in the output filename, so a globIgnores name/path pattern can't
-					// target it. Every other precached file in this app - the geojson included,
-					// at ~488KB - is well under 600KB; the vendor-globe chunk alone is ~1.9MB
-					// raw (~2.1MB before minification, 342KB gzipped). Cap the precached file
-					// size between those two instead, so the globe chunk stays on-demand rather
-					// than force-precached for every visitor who never opens /globe, without
-					// dropping anything else.
+					navigateFallback: '200.html'
+					// No maximumFileSizeToCacheInBytes override here. The 600KB cap (plus
+					// throwMaximumFileSizeToCacheInBytes) existed only to keep the globe's
+					// ~1.9MB three/three-globe chunk out of the precache. With the globe gone
+					// every built asset sits far below workbox's own 2MB default, so nothing
+					// needs excluding and no cap is needed.
 					//
-					// Deliberately NOT using `manifestTransforms` for this: @vite-pwa/sveltekit
-					// only installs its own required prerendered/client URL-rewriting transform
-					// when `manifestTransforms` is left unset (`if (!options.manifestTransforms)`
-					// in the plugin's SvelteKit context module). Setting it ourselves
-					// silently disables that rewrite and breaks every route's precache URL -
-					// confirmed by trying it first and seeing raw "client/_app/..." and
-					// "prerendered/pages/*.html" paths leak into the manifest instead of clean
-					// route names.
+					// Deliberately NOT setting `manifestTransforms`: @vite-pwa/sveltekit only
+					// installs its own required prerendered/client URL-rewriting transform when
+					// `manifestTransforms` is left unset (`if (!options.manifestTransforms)` in
+					// the plugin's SvelteKit context module). Setting it ourselves silently
+					// disables that rewrite and breaks every route's precache URL - confirmed by
+					// trying it and seeing raw "client/_app/..." and "prerendered/pages/*.html"
+					// paths leak into the manifest instead of clean route names.
 				},
 				manifest: {
 					name: 'Trailune',
