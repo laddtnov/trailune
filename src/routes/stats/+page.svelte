@@ -7,7 +7,7 @@
   import { computeTripStats, type TripStats } from '#lib/tripStats.js';
   import { getAchievements, type Achievement } from '#lib/achievements.js';
   import { getLevelProgress } from '#lib/levels.js';
-  import { getLastSeenUnlockedIds, setLastSeenUnlockedIds } from '#lib/storage/achievementViewState.js';
+  import { getLastSeenUnlockedIds, setLastSeenUnlockedIds } from '#lib/storage/viewState.js';
   import type { Trip } from '#lib/types.js';
   import Skeleton from '#lib/components/Skeleton.svelte';
 
