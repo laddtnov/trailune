@@ -58,8 +58,6 @@ One thing to know up front: there's no backend and no accounts. Everything runs 
 
 **The Living Map.** A clickable SVG world map that highlights everywhere you've been. It's derived from trip data, so it can't fall out of sync. Newly visited countries play a one-time reveal with a scratch-card peel texture. Hover or tap a country for its stats (visit count, total days, longest stay, first and last year), click to zoom into it. Across your whole history, animated arcs connect countries in first-visit order, and a heatmap deepens a country's fill the more times you've been. A trip's own Map tab draws a flight route between just that trip's countries.
 
-**Globe mode.** A `/globe` route with a 3D globe you can spin and zoom (Three.js and `three-globe`). Visited countries take the current theme's accent color. It uses a bundled Natural Earth boundary dataset, so it works offline like everything else.
-
 **Dream Map.** A `/dream-map` page for countries you haven't reached yet. Rate them 1-5, add a note, and they show up on their own wishlist map and a sorted list.
 
 **Journey timeline.** `/timeline` groups trips by year, newest first, with flags, a season badge and duration. There's a Compact view toggle that collapses each year to one line, and clicking a year jumps back into the full view at that point.
@@ -89,7 +87,6 @@ Almost everything is client-side. The feedback form is the only server call.
 - **`IndexedDB`** via [`idb`](https://github.com/jakearchibald/idb) for photo blobs, because binary data has no business in `localStorage`.
 - A **storage facade** (`src/lib/storage/storage.ts`) composes those repositories and owns the rules that cut across them: copying a packing template onto a new trip, and cascading deletes (trip, then journal entries, packing items, do's and don'ts, tips, pins, photos) so nothing gets orphaned.
 - The **world map** is a bundled SVG with each country a `<path>` keyed by ISO code, so highlighting one is a CSS class toggle with no geo service in the loop. Flight-route and arc positions come from that same SVG's geometry at render time, so there's no second coordinate dataset to keep in sync. Per-country and site-wide stats (`countryStats.ts`, `tripStats.ts`, `yearInReview.ts`, `travelCalendar.ts`) are pure functions over the trip list, so nothing is stored twice.
-- The **globe** uses `three` and `three-globe` with a bundled Natural Earth GeoJSON, joined to trip data by ISO alpha-2 code. Its Three.js bundle loads on demand and is deliberately left out of the service worker precache, so people who never open `/globe` don't pay for it.
 - **PWA support** via `@vite-pwa/sveltekit`: generated manifest, a service worker precaching the shell, and the offline SPA fallback.
 - **Feedback** posts to a standalone Vercel function (`api/feedback.ts`) that sends mail through [Resend](https://resend.com). It lives outside SvelteKit's routing because the rest of the app has no server runtime under `adapter-static`.
 
@@ -99,7 +96,6 @@ Almost everything is client-side. The feedback form is the only server call.
 |---|---|
 | `/` | Trips list, with hero, quick stats, rank progress, mode filter, and trip creation |
 | `/map` | The Living Map: reveal animations, path arcs, visit heatmap, stats popover, zoom to country |
-| `/globe` | 3D globe of visited countries, drag to spin and scroll to zoom |
 | `/dream-map` | Wishlist countries you haven't visited yet |
 | `/timeline` | Trips grouped by year, with a Compact view toggle |
 | `/calendar` | Yearly heatmap of travel days, colored per trip |
@@ -151,7 +147,7 @@ src/
   lib/
     storage/       # localStorage repositories (trips, tips, checklist, pins, wishlist,
                     # map/level/achievement view state), IndexedDB photo store, storage facade
-    components/    # WorldMap, Globe, CountryPopover, TripCard, PackingChecklist, DoDontList,
+    components/    # WorldMap, CountryPopover, TripCard, PackingChecklist, DoDontList,
                     # TipsList, PinsList, PhotoGallery, DestinationPreview, DreamMap,
                     # CalendarHeatmap, StarRating, AmbientBackground, FeedbackDialog, Skeleton
     utils/         # id generation, thumbnail generation
@@ -159,21 +155,19 @@ src/
     continents.ts  # country-code -> continent lookup, covers every code in world-map.svg
     countryReference.ts, destinationPreview.ts  # static country data + season/climate logic
     flightRoute.ts, scratchReveal.ts, visitIntensity.ts  # map animation/rendering helpers
-    globeCountries.ts  # loads and normalizes the globe's GeoJSON country data
     countryStats.ts, tripStats.ts, yearInReview.ts, travelCalendar.ts, journeyTimeline.ts
                     # pure derived-metric functions consumed by /map, /, /stats, /stats/year,
                     # /calendar, and /timeline
     packingTemplates.ts  # the five named packing template definitions
     achievements.ts, levels.ts  # derived milestone badges and the rank/level system
-    mapZoom.ts     # pure viewBox-padding math backing the map's zoom-to-country
+    mapZoom.ts     # shared world-map loading plus the viewBox-padding zoom math
     theme.ts       # reading/writing/applying the selected color theme
     PwaRegister.svelte  # registers the service worker
   routes/          # SvelteKit pages (see Routes above)
 api/
   feedback.ts      # standalone Vercel serverless function backing the feedback form
 static/
-  world-map.svg          # bundled flat world map
-  world-countries.geojson # bundled Natural Earth boundaries, used by the globe
+  world-map.svg    # bundled flat world map
 docs/
   ROADMAP.md         # future-ideas backlog for the app's differentiator vision
   superpowers/       # design specs + implementation plans, one pair per feature
@@ -188,10 +182,9 @@ Out of scope on purpose. [`docs/ROADMAP.md`](docs/ROADMAP.md) has the fuller bac
 - **Expenses, Documents and live Weather tabs.** Budget tracking, file attachments and a weather API are three separate features wearing one bullet point. Each needs its own design pass.
 - **A backend, accounts and multi-device sync.** Planned as §8 of the roadmap, and the thing that would unblock the AI summary.
 
-A **Notes** tab (a free-form scratchpad per trip) shipped briefly and came out again on 2026-07-31. It overlapped the journal entry's note field too closely to justify its own tab. The roadmap has the full history.
+Two features shipped and came out again. A **Notes** tab (a free-form scratchpad per trip) was removed on 2026-07-31; it overlapped the journal entry's note field too closely to justify its own tab. **Globe mode** (a `/globe` route drawing a 3D globe with Three.js) was removed on 2026-12-06; it rendered the same visited-country set as `/map` with fewer features, and cost two runtime dependencies, ~1.8MB of JavaScript and a 477KB bundled dataset to do it. The roadmap has the full history of both.
 
 ## Credits
 
 - Flat world map SVG adapted from [tomi5/visited-countries-map](https://github.com/tomi5/visited-countries-map) (MIT), itself from [Simplemaps.com](https://simplemaps.com/).
-- Globe country boundaries from [Natural Earth](https://www.naturalearthdata.com/) (public domain), 110m admin-0 dataset.
 - Design specs and implementation plans live in [`docs/superpowers/`](docs/superpowers/).
