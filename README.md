@@ -104,8 +104,8 @@ Almost everything is client-side. The feedback form is the only server call.
 | `/trips/[id]` | Trip hub: Journal, Gallery, Map, Pins, Packing, Tips, Do's & Don'ts |
 | `/trips/[id]/entry/[entryId]` | View, edit or delete a single journal entry |
 | `/packing-template` | Edit the five reusable packing templates |
-| `/settings` | Pick a color theme |
-| `/profile` | Local account: sign up, sign in, sign out (nothing syncs yet) |
+| `/settings` | Pick a color theme (reached from Account, not its own nav item) |
+| `/profile` | **Account** in the nav — local account: sign up, sign in, sign out (nothing syncs yet), plus a link to `/settings` |
 
 ## Data model
 

@@ -20,17 +20,18 @@
     { href: '/calendar', label: 'Calendar' },
     { href: '/packing-template', label: 'Packing' },
     { href: '/stats', label: 'Stats' },
-    { href: '/settings', label: 'Settings' },
-    { href: '/profile', label: 'Profile' }
+    // Settings lives behind Account (linked from /profile), so Account stays lit on /settings too.
+    { href: '/profile', label: 'Account', also: ['/settings'] }
   ];
 
   let mobileNavOpen = $state(false);
   let feedbackDialog: FeedbackDialog | undefined = $state();
   const brandLetters = 'Trailune'.split('');
 
-  function isActive(href: string): boolean {
-    if (href === '/') return page.url.pathname === '/';
-    return page.url.pathname.startsWith(href);
+  function isActive(item: { href: string; also?: string[] }): boolean {
+    return [item.href, ...(item.also ?? [])].some((path) =>
+      path === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(path)
+    );
   }
 
   onMount(() => {
@@ -73,18 +74,16 @@
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex">
+    <nav class="hidden items-center gap-1 min-[880px]:flex">
       {#each navItems as item (item.href)}
         <a
           href={item.href}
-          class="relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out {isActive(
-            item.href
-          )
+          class="relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out {isActive(item)
             ? 'bg-white/10 text-[var(--color-accent-ink)]'
             : 'text-[var(--color-accent-ink)]/70 hover:bg-white/5 hover:text-[var(--color-accent-ink)]'}"
         >
           {item.label}
-          {#if isActive(item.href)}
+          {#if isActive(item)}
             <span
               class="absolute inset-x-4 -bottom-[calc(0.75rem+1px)] h-0.5 rounded-full bg-[var(--color-accent)]"
             ></span>
@@ -95,7 +94,7 @@
 
     <button
       type="button"
-      class="grid size-10 place-items-center rounded-full transition-colors duration-150 hover:bg-white/10 lg:hidden"
+      class="grid size-10 place-items-center rounded-full transition-colors duration-150 hover:bg-white/10 min-[880px]:hidden"
       aria-expanded={mobileNavOpen}
       aria-label="Toggle navigation menu"
       onclick={() => (mobileNavOpen = !mobileNavOpen)}
@@ -111,12 +110,12 @@
   </div>
 
   {#if mobileNavOpen}
-    <nav class="flex flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 lg:hidden">
+    <nav class="flex flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 min-[880px]:hidden">
       {#each navItems as item (item.href)}
         <a
           href={item.href}
           onclick={() => (mobileNavOpen = false)}
-          class="rounded-lg px-3 py-2.5 text-sm font-medium {isActive(item.href)
+          class="rounded-lg px-3 py-2.5 text-sm font-medium {isActive(item)
             ? 'bg-white/10 text-[var(--color-accent-ink)]'
             : 'text-[var(--color-accent-ink)]/70'}"
         >

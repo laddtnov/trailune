@@ -61,11 +61,11 @@
 </script>
 
 <svelte:head>
-  <title>Profile — Trailune</title>
+  <title>Account — Trailune</title>
 </svelte:head>
 
 <div>
-  <h1 class="font-display text-3xl font-bold sm:text-4xl">Profile</h1>
+  <h1 class="font-display text-3xl font-bold sm:text-4xl">Account</h1>
   <p class="mt-1 text-[var(--color-ink-soft)]">Your account on this device.</p>
 </div>
 
@@ -167,6 +167,26 @@
         </button>
       </form>
     {/if}
+
+    <a
+      href="/settings"
+      class="mt-4 flex items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--color-card-border)] bg-[var(--color-card)] px-5 py-4 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--color-accent)]"
+    >
+      <span>
+        <span class="font-display block font-semibold">Appearance</span>
+        <span class="text-sm text-[var(--color-ink-soft)]">Pick a color theme</span>
+      </span>
+      <svg
+        viewBox="0 0 24 24"
+        class="size-5 shrink-0 text-[var(--color-ink-soft)]"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+      </svg>
+    </a>
 
     <p
       class="mt-4 rounded-[var(--radius-md)] border border-[var(--color-card-border)] px-4 py-3 text-sm text-[var(--color-ink-soft)]"
