@@ -16,7 +16,9 @@
 
 Trailune is a personal travel tracker. You log trips with photo journal entries, waypoints, packing lists and local tips. The world map, timeline, calendar and stats then fill themselves in from that data. It installs as a PWA and works offline.
 
-One thing to know up front: there's no backend and no accounts. Everything runs in your browser, with structured data in `localStorage` and photos in `IndexedDB`. The single exception is the footer feedback form, which posts to a small serverless function, because sending email needs a secret that can't sit in browser code. Multi-device sync would need a real backend, and that's planned for v2 rather than missing from v1.
+One thing to know up front: there's no backend. Everything runs in your browser, with structured data in `localStorage` and photos in `IndexedDB`. The single exception is the footer feedback form, which posts to a small serverless function, because sending email needs a secret that can't sit in browser code.
+
+There is an **Account** page, but it's local only: it gives you a name on this browser and nothing more. There's no password, because there's no server to check one against, and nothing syncs. Signing in on a second device will not bring your trips with you — that needs a real backend, planned as v2 rather than missing from v1.
 
 ## Screenshots
 
@@ -70,7 +72,9 @@ One thing to know up front: there's no backend and no accounts. Everything runs 
 
 **Year in Review.** `/stats/year` has a year picker and an annual recap: countries, trips, flights, days abroad, most-visited country, longest trip, busiest month.
 
-**Themes.** Four color themes on `/settings`: Travel Journal, Explorer Night, Golden Sunset, Polar Morning. Switching recolors everything instantly and sticks between sessions.
+**Account.** A `/profile` page, reached from **Account** in the nav, with three states: sign up (name and email), signed out ("Welcome back" and a Sign in button), and signed in (your initial, name, email, member-since date, Sign out, Delete account). It's local to one browser and deliberately has no password — there's no server to authenticate against, so "sign in" means "resume the account this browser already holds". Signing out clears the session only; your account and every trip survive it, and Delete account removes the account without touching your travel data.
+
+**Themes.** Four color themes on `/settings`, reached from the Appearance row inside Account: Travel Journal, Explorer Night, Golden Sunset, Polar Morning. Switching recolors everything instantly and sticks between sessions.
 
 **Ambient details.** Two slow theme-colored gradient blobs behind the content, skeleton loaders, a passport-stamp animation when you create a trip, a paper-grain texture, page transitions, animated stat counters. All of it respects `prefers-reduced-motion`.
 
@@ -83,7 +87,7 @@ One thing to know up front: there's no backend and no accounts. Everything runs 
 Almost everything is client-side. The feedback form is the only server call.
 
 - **[SvelteKit](https://svelte.dev/docs/kit)** (Svelte 5 runes, TypeScript) for the shell and routing, built with `adapter-static` plus an SPA fallback so the whole thing installs and runs offline.
-- **`localStorage`** for structured data (trips, journal entries, packing items, do's and don'ts, tips, pins, wishlist) through small repository modules that share a read/write pattern.
+- **`localStorage`** for structured data (trips, journal entries, packing items, do's and don'ts, tips, pins, wishlist, the local account) through small repository modules that share a read/write pattern. Reads go through `safeStorage.ts`, so a value that's corrupt or unreadable degrades to an empty result instead of taking the page down; writes deliberately still throw, because a silently failed write means lost data.
 - **`IndexedDB`** via [`idb`](https://github.com/jakearchibald/idb) for photo blobs, because binary data has no business in `localStorage`.
 - A **storage facade** (`src/lib/storage/storage.ts`) composes those repositories and owns the rules that cut across them: copying a packing template onto a new trip, and cascading deletes (trip, then journal entries, packing items, do's and don'ts, tips, pins, photos) so nothing gets orphaned.
 - The **world map** is a bundled SVG with each country a `<path>` keyed by ISO code, so highlighting one is a CSS class toggle with no geo service in the loop. Flight-route and arc positions come from that same SVG's geometry at render time, so there's no second coordinate dataset to keep in sync. Per-country and site-wide stats (`countryStats.ts`, `tripStats.ts`, `yearInReview.ts`, `travelCalendar.ts`) are pure functions over the trip list, so nothing is stored twice.
@@ -148,7 +152,8 @@ Trailune deploys to [Vercel](https://vercel.com) through GitHub Actions. Every p
 src/
   lib/
     storage/       # localStorage repositories (trips, tips, checklist, pins, wishlist,
-                    # map/level/achievement view state), IndexedDB photo store, storage facade
+                    # profile, map/level/achievement view state), guarded reads in
+                    # safeStorage.ts, IndexedDB photo store, storage facade
     components/    # WorldMap, CountryPopover, TripCard, PackingChecklist, DoDontList,
                     # TipsList, PinsList, PhotoGallery, DestinationPreview, DreamMap,
                     # CalendarHeatmap, StarRating, AmbientBackground, FeedbackDialog, Skeleton
@@ -182,7 +187,7 @@ Out of scope on purpose. [`docs/ROADMAP.md`](docs/ROADMAP.md) has the fuller bac
 - **"On this day" memories.** Surfacing a past trip on its anniversary. Needs date-matching over journal entries and pins.
 - **AI Travel Summary.** A written recap after a trip ends. Blocked on a backend decision, since an LLM API key can't be called from the browser.
 - **Expenses, Documents and live Weather tabs.** Budget tracking, file attachments and a weather API are three separate features wearing one bullet point. Each needs its own design pass.
-- **A backend, accounts and multi-device sync.** Planned as §8 of the roadmap, and the thing that would unblock the AI summary.
+- **A backend and multi-device sync.** Planned as §8 of the roadmap, and the thing that would unblock the AI summary. The Account page shipped ahead of it as a local-only identity, so the visible surface exists but there is still nothing behind it: no server, no password, no sync.
 
 Two features shipped and came out again. A **Notes** tab (a free-form scratchpad per trip) was removed on 2026-07-31; it overlapped the journal entry's note field too closely to justify its own tab. **Globe mode** (a `/globe` route drawing a 3D globe with Three.js) was removed on 2026-12-06; it rendered the same visited-country set as `/map` with fewer features, and cost two runtime dependencies, ~1.8MB of JavaScript and a 477KB bundled dataset to do it. The roadmap has the full history of both.
 
