@@ -20,7 +20,8 @@
     { href: '/calendar', label: 'Calendar' },
     { href: '/packing-template', label: 'Packing' },
     { href: '/stats', label: 'Stats' },
-    { href: '/settings', label: 'Settings' }
+    { href: '/settings', label: 'Settings' },
+    { href: '/profile', label: 'Profile' }
   ];
 
   let mobileNavOpen = $state(false);
@@ -65,14 +66,14 @@
         <span class="globe-meridian pointer-events-none absolute inset-0 rounded-full border border-[var(--color-accent)]/50"
         ></span>
       </span>
-      <span class="brand-name font-display text-xl font-bold tracking-tight">
+      <span class="brand-name font-display text-xl font-bold tracking-tight whitespace-nowrap">
         {#each brandLetters as letter, i (i)}
           <span class="brand-letter inline-block" style="animation-delay: {i * 0.05}s">{letter}</span>
         {/each}
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 sm:flex">
+    <nav class="hidden items-center gap-1 lg:flex">
       {#each navItems as item (item.href)}
         <a
           href={item.href}
@@ -94,7 +95,7 @@
 
     <button
       type="button"
-      class="grid size-10 place-items-center rounded-full transition-colors duration-150 hover:bg-white/10 sm:hidden"
+      class="grid size-10 place-items-center rounded-full transition-colors duration-150 hover:bg-white/10 lg:hidden"
       aria-expanded={mobileNavOpen}
       aria-label="Toggle navigation menu"
       onclick={() => (mobileNavOpen = !mobileNavOpen)}
@@ -110,7 +111,7 @@
   </div>
 
   {#if mobileNavOpen}
-    <nav class="flex flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 sm:hidden">
+    <nav class="flex flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 lg:hidden">
       {#each navItems as item (item.href)}
         <a
           href={item.href}

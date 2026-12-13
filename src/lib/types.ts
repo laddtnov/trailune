@@ -74,3 +74,16 @@ export interface WishlistEntry {
   note: string;
   createdAt: string;
 }
+
+/**
+ * The local account record. No password field on purpose: there is no server to
+ * authenticate against, and a password in localStorage would be readable by any
+ * script on the origin while buying nothing. When real auth lands, the provider
+ * owns credentials and this shape gains only a server-side id.
+ */
+export interface Profile {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+}

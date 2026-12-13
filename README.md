@@ -105,6 +105,7 @@ Almost everything is client-side. The feedback form is the only server call.
 | `/trips/[id]/entry/[entryId]` | View, edit or delete a single journal entry |
 | `/packing-template` | Edit the five reusable packing templates |
 | `/settings` | Pick a color theme |
+| `/profile` | Local account: sign up, sign in, sign out (nothing syncs yet) |
 
 ## Data model
 
@@ -117,6 +118,7 @@ DoDontItem    { id, tripId, type: 'do' | 'dont', text, checked }
 TipEntry      { id, tripId, category, note, photoId: string | null, createdAt }
 PinEntry      { id, tripId, label, note: string | null, order, createdAt }        // ordered waypoint
 WishlistEntry { id, countryCode, rating, note, createdAt }
+Profile       { id, name, email, createdAt }                                     // local account, no password
 ```
 
 ## Getting started
