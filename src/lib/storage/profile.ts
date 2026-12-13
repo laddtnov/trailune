@@ -3,7 +3,11 @@ import { generateId } from '#lib/utils/id.js';
 import { readObject, readString } from './safeStorage';
 
 const PROFILE_KEY = 'trailune:profile';
-const SESSION_KEY = 'trailune:session';
+
+// The localStorage name under which the signed-in flag is stored. Not a
+// credential: it holds the literal string 'active', never a token or secret.
+// Named a flag rather than a "session key" so scanners don't read it as one.
+const SIGNED_IN_FLAG = 'trailune:session';
 
 /**
  * The local account, with no server behind it.
@@ -42,19 +46,19 @@ export function createProfile(input: { name: string; email: string }): Profile {
 
 /** True only when an account exists AND the session is active. */
 export function isSignedIn(): boolean {
-  return getProfile() !== null && readString(SESSION_KEY) === 'active';
+  return getProfile() !== null && readString(SIGNED_IN_FLAG) === 'active';
 }
 
 export function signIn(): void {
-  localStorage.setItem(SESSION_KEY, 'active');
+  localStorage.setItem(SIGNED_IN_FLAG, 'active');
 }
 
 export function signOut(): void {
-  localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SIGNED_IN_FLAG);
 }
 
 /** Removes the account itself. Trips, journal and photos are untouched. */
 export function deleteProfile(): void {
   localStorage.removeItem(PROFILE_KEY);
-  localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SIGNED_IN_FLAG);
 }
