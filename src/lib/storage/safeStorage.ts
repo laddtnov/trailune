@@ -30,6 +30,19 @@ export function readStringSet(key: string): Set<string> {
   return new Set(readArray<unknown>(key).filter((value): value is string => typeof value === 'string'));
 }
 
+/** Reads a single JSON object. Returns null if it's missing, unreadable, or not an object. */
+export function readObject<T>(key: string): T | null {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+    return parsed as T;
+  } catch {
+    return null;
+  }
+}
+
 /** Reads a plain string value. Returns null if it's missing or unreadable. */
 export function readString(key: string): string | null {
   try {

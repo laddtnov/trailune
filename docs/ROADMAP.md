@@ -112,7 +112,9 @@ A batch of concrete refinements and bigger visual concepts, gathered after livin
 
 ### 8.1 Profile page (the visible surface)
 
-A new `/profile` route, added to the main nav alongside Settings:
+**Status: ✅ Shipped 2026-12-13, local-only.** The route, both auth states and the nav entry exist and work; the account lives entirely in `localStorage` (`trailune:profile` for the record, `trailune:session` for the signed-in flag). It is deliberately option (a) from §8.2 below — an identity and nothing else — built knowingly ahead of the backend, with an on-page notice saying nothing syncs. There is one account per browser and **no password**: with no server to authenticate against, a stored password would be readable by any script on the origin while buying nothing, so credentials wait for the real auth provider. "Sign in" therefore means "resume the account this browser already holds". Sign out clears the session only; the account and all trip data survive it. The rest of §8 (sync, database, provider) is still unbuilt — the paragraph below about buttons being meaningless until something is behind them still applies.
+
+The design as originally specified:
 
 - **Signed out**: the page shows the value proposition (your trips, on every device) plus two buttons — **Sign up** and **Sign in**.
 - **Signed in**: the page shows the account (email, avatar/initial, member-since date) and a **Sign out** button.
@@ -144,6 +146,8 @@ Assume (b) is the target and (a) is a stepping stone at most. Building (a) and s
 | `trailune:packingItems` | Packing checklist items |
 | `trailune:doDontItems` | Do's & Don'ts items |
 | `trailune:wishlist` | Dream Map wishlist countries |
+| `trailune:profile` | Local account record (shipped — see §8.1; replaced by the provider's user) |
+| `trailune:session` | Signed-in flag — device-local, should NOT sync |
 | `trailune:theme` | Selected theme (arguably device-local, not account-level) |
 | `trailune:*-last-seen` (x3) | UI "what's new" markers — device-local, should NOT sync |
 | `trailune-photos` (IndexedDB) | Photo blobs + thumbnails |
